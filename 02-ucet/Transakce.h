@@ -1,4 +1,4 @@
-#pragma once   // hlavicka se vlozi jen jednou, i kdyz ji chce vic souboru
+#pragma once   // hlavicka se vlozi jen jednou
 
 #include <ostream>
 #include <string>
@@ -17,10 +17,10 @@ private:
     std::string _desc;
 
 public:
-    Transakce(TypTransakce type, unsigned int price, const std::string& desc);
+    Transakce(TypTransakce type, unsigned int price, const std::string& desc)
+        : _type(type), _price(price), _desc(desc) {}
 
-    // Uplna copy a move semantika. Vzdy vsech pet radku:
-    // kdyz napises jen nektere, prekladac ostatni muze vynechat.
+    // Uplna copy a move semantika
     Transakce(const Transakce& other) = default;
     Transakce(Transakce&& other) noexcept = default;
     Transakce& operator=(const Transakce& other) = default;
@@ -32,11 +32,13 @@ public:
     const std::string& getDesc() const { return _desc; }
 
     // pripoji text na konec popisu
-    Transakce& operator+=(const std::string& text);
+    Transakce& operator+=(const std::string& text) {
+        _desc += text;
+        return *this;
+    }
 
     // Vrati NOVOU transakci s prevedenou castkou.
-    // T je trida, ktera ma metodu Zmen (viz Transformace.h).
-    // Sablona musi byt cela v .h souboru.
+    // T je trida s metodou Zmen (viz Transformace.h).
     template<typename T>
     Transakce Transform() const {
         T prevodnik;                                  // 1. vyrob prevodnik
@@ -44,5 +46,14 @@ public:
         return Transakce(_type, nova, _desc);         // 3. vrat novou transakci
     }
 
-    friend std::ostream& operator<<(std::ostream& os, const Transakce& t);
+    // vypise napr.: VYBER 830 Nakup potravin
+    friend std::ostream& operator<<(std::ostream& os, const Transakce& t) {
+        switch (t._type) {
+            case TypTransakce::VKLAD:    os << "VKLAD"; break;
+            case TypTransakce::VYBER:    os << "VYBER"; break;
+            case TypTransakce::POPLATEK: os << "POPLATEK"; break;
+        }
+        os << " " << t._price << " " << t._desc;
+        return os;
+    }
 };

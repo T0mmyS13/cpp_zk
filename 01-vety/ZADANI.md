@@ -14,5 +14,7 @@
 Spuštění: `./cpp-zkouska loremipsum.txt`
 
 ## Řešení
-- `jeden-soubor/main.cpp`: vše v jednom souboru s komentáři
-- `rozdelene/`: rozdělené do `.h` a `.cpp`, s CMake
+
+Celé v `main.cpp`, jeden soubor s komentáři.
+
+Překlad: `g++ -std=c++20 -Wall -Wextra main.cpp -o vety && ./vety loremipsum.txt`

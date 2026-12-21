@@ -8,5 +8,5 @@
 
 **[8b]** K poslednímu `+= " (konec)"`. Počty podle úrovně a podle modulu (abecedně, `std::map`), výpis původního a obou filtrů.
 
-Řešení: rozdělené s CMake, hodně komentované.
-Překlad: `cmake -S . -B build && cmake --build build && ./build/zkouska denik.txt`
+Řešení: jen hlavičky a `main.cpp`, hodně komentované.
+Překlad: `g++ -std=c++20 -Wall -Wextra main.cpp -o denik && ./denik denik.txt`

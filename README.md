@@ -32,7 +32,7 @@ g++ -std=c++20 -Wall -Wextra main.cpp -o program && ./program data.txt
 | Soubor vypadá takhle | Otevři | Jak se čte |
 |---|---|---|
 | `ROMAN;352;Valka s mloky` | [Knihovna.h](03-knihovna/Knihovna.h) → `Load` | `getline` po řádcích, pak 3× `getline` podle `;` |
-| souvislý text s `.` a `?` | [01-vety/jeden-soubor/main.cpp](01-vety/jeden-soubor/main.cpp) → `Load` | po znacích `get(c)` |
+| souvislý text s `.` a `?` | [01-vety/main.cpp](01-vety/main.cpp) → `Load` | po znacích `get(c)` |
 | jedno číslo na řádek | [cisla.cpp](08-vstupy-z-minulych-let/cisla.cpp) | `while (f >> x)` |
 | jedno slovo na řádek | [slova.cpp](08-vstupy-z-minulych-let/slova.cpp) | `while (f >> slovo)` |
 | jeden záznam na několika řádcích | [osoby.cpp](08-vstupy-z-minulych-let/osoby.cpp) | `getline` několikrát za sebou |
@@ -63,13 +63,13 @@ Ukázky skutečných vstupů z minulých let: [08-vstupy-z-minulych-let](08-vstu
 | totéž, **mění číslo** | [Transakce.h](02-ucet/Transakce.h) + [Transformace.h](02-ucet/Transformace.h) | `Transform` |
 | totéž nad všemi prvky | [Knihovna.h](03-knihovna/Knihovna.h) | `TransformAll` |
 | vyber jen některé prvky | [06-kosik/main.cpp](06-kosik/main.cpp) | `Filter` |
-| šablona s číslem (`MinDelka<10>`) | [filtry.h](04-denik/src/filtry.h) | `template<std::size_t N>` |
+| šablona s číslem (`MinDelka<10>`) | [filtry.h](04-denik/filtry.h) | `template<std::size_t N>` |
 | kolik je kterého druhu (výčet) | [Knihovna.h](03-knihovna/Knihovna.h) | `getPocet(Zanr)` |
-| kolik je čeho podle textu, abecedně | [denik.cpp](04-denik/src/denik.cpp) | `Get_Pocty_Modulu` (`std::map`) |
+| kolik je čeho podle textu, abecedně | [denik.h](04-denik/denik.h) | `Get_Pocty_Modulu` (`std::map`) |
 | součet | [Knihovna.h](03-knihovna/Knihovna.h) | `getSoucetStran` |
 | nejdelší / největší prvek | [Knihovna.h](03-knihovna/Knihovna.h) | `getNejdelsi` |
 | průměr, minimum, maximum | [cisla.cpp](08-vstupy-z-minulych-let/cisla.cpp) | `accumulate`, `minmax_element` |
-| počet znaků / slov | [01-vety/rozdelene/src](01-vety/rozdelene/src) | `Get_Char_Count`, `Get_Word_Count` |
+| počet znaků | [01-vety/main.cpp](01-vety/main.cpp) | `Get_Pocet_Znaku` |
 | víc druhů objektů, společný předek, `virtual` | [prikazy.cpp](08-vstupy-z-minulych-let/prikazy.cpp) | `class Polozka` |
 | řazení, hledání, mazání z `vector` | [TAHAK.md](TAHAK.md) | Ctrl+F `Kontejnery a algoritmy` |
 | hotový program k rozšíření | [TAHAK.md](TAHAK.md) | Ctrl+F `Kostra` |
@@ -93,10 +93,10 @@ Ukázky skutečných vstupů z minulých let: [08-vstupy-z-minulych-let](08-vstu
 
 | Složka | Co | Způsob rozdělení |
 |---|---|---|
-| [01-vety](01-vety) | **vzorové zadání z webu předmětu** | jeden soubor i `.h` + `.cpp` |
-| [02-ucet](02-ucet) | transakce, převod částek | `.h` + `.cpp` |
+| [01-vety](01-vety) | **vzorové zadání z webu předmětu** | jeden soubor |
+| [02-ucet](02-ucet) | transakce, převod částek | jen `.h` + `main.cpp` |
 | [03-knihovna](03-knihovna) | knihy, převod názvů | **jen `.h` + `main.cpp`** ← vzor na zkoušku |
-| [04-denik](04-denik) | záznamy logu, filtry | `.h` + `.cpp`, nejvíc komentářů |
+| [04-denik](04-denik) | záznamy logu, filtry | jen `.h` + `main.cpp`, nejvíc komentářů |
 | [05-ukolnik](05-ukolnik) | rozcvička bez šablon | jeden soubor |
 | [06-kosik](06-kosik) | nejmenší šablona | jeden soubor |
 | [08-vstupy-z-minulych-let](08-vstupy-z-minulych-let) | načítání 4 formátů | malé samostatné programy |

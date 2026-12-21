@@ -10,4 +10,4 @@
 
 Kontrola: 5 transakcí, 2/2/1, zůstatek 9846.
 
-Řešení: rozdělené `.h` + `.cpp`. Překlad: `g++ -std=c++20 -Wall -Wextra *.cpp -o ucet && ./ucet ucet.txt`
+Řešení: jen hlavičky a `main.cpp`.
