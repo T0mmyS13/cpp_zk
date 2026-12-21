@@ -23,6 +23,7 @@ public:
 
     Zanr getZanr() const { return _zanr; }
     unsigned int getStrany() const { return _strany; }
+    const std::string& getNazev() const { return _nazev; }
 
     Kniha& operator+=(const std::string& text) {
         _nazev += text;

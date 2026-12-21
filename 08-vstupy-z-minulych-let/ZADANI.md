@@ -1,6 +1,6 @@
 # Vstupní soubory z minulých zkoušek
 
-Zadání k nim nemáme, jen data. Každý `.cpp` ukazuje, jak daný formát načíst. Všechny soubory mají konce řádků z Windows (`\r\n`), parsery s tím počítají.
+Zadání k nim nemáme, jen data. Každý `.cpp` tady ukazuje jen načtení. **Celá cvičná řešení jsou ve složkách 09 až 12.** Všechny soubory mají konce řádků z Windows (`\r\n`), parsery s tím počítají.
 
 | Soubor | Formát | Jak číst | Příklad |
 |---|---|---|---|

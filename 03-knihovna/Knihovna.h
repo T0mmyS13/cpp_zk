@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
 #include <ostream>
@@ -93,6 +94,37 @@ public:
         std::size_t soucet = 0;
         for (const Kniha& k : _knihy) { soucet += k.getStrany(); }
         return soucet;
+    }
+
+    // ===== RAZENI A HLEDANI S LAMBDOU =====
+    // Lambda = mala funkce napsana primo na miste:
+    //   [zachycene promenne](parametry) { telo }
+    // sort ji vola pro dvojice knih a pta se: "ma byt a pred b?"
+
+    // podle poctu stran, od nejmensiho
+    void Serad_Podle_Stran() {
+        std::sort(_knihy.begin(), _knihy.end(),
+                  [](const Kniha& a, const Kniha& b) { return a.getStrany() < b.getStrany(); });
+    }
+
+    // podle nazvu, abecedne (string umi < sam)
+    void Serad_Podle_Nazvu() {
+        std::sort(_knihy.begin(), _knihy.end(),
+                  [](const Kniha& a, const Kniha& b) { return a.getNazev() < b.getNazev(); });
+    }
+
+    // kolik knih ma aspon "min" stran; [min] = lambda si vezme promennou zvenku
+    std::size_t Pocet_Aspon(unsigned int min) const {
+        return std::count_if(_knihy.begin(), _knihy.end(),
+                             [min](const Kniha& k) { return k.getStrany() >= min; });
+    }
+
+    // prvni kniha zadaneho zanru; nullptr = zadna takova neni
+    const Kniha* Najdi(Zanr zanr) const {
+        auto it = std::find_if(_knihy.begin(), _knihy.end(),
+                               [zanr](const Kniha& k) { return k.getZanr() == zanr; });
+        if (it == _knihy.end()) { return nullptr; }
+        return &*it;   // *it = kniha, & = jeji adresa
     }
 
     template<typename T>

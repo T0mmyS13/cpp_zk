@@ -33,13 +33,13 @@ g++ -std=c++20 -Wall -Wextra main.cpp -o program && ./program data.txt
 |---|---|---|
 | `ROMAN;352;Valka s mloky` | [Knihovna.h](03-knihovna/Knihovna.h) → `Load` | `getline` po řádcích, pak 3× `getline` podle `;` |
 | souvislý text s `.` a `?` | [01-vety/main.cpp](01-vety/main.cpp) → `Load` | po znacích `get(c)` |
-| jedno číslo na řádek | [cisla.cpp](08-vstupy-z-minulych-let/cisla.cpp) | `while (f >> x)` |
-| jedno slovo na řádek | [slova.cpp](08-vstupy-z-minulych-let/slova.cpp) | `while (f >> slovo)` |
-| jeden záznam na několika řádcích | [osoby.cpp](08-vstupy-z-minulych-let/osoby.cpp) | `getline` několikrát za sebou |
-| řádek začíná značkou (`in 5`, `st text`) | [prikazy.cpp](08-vstupy-z-minulych-let/prikazy.cpp) | první slovo `>>`, podle něj zbytek |
-| `5.5:9.9` (dvojice) | [osoby.cpp](08-vstupy-z-minulych-let/osoby.cpp) | `getline` podle `:`, pak `std::stod` |
+| jedno číslo na řádek | [11-cisla/main.cpp](11-cisla/main.cpp) → `Load` | `while (f >> x)` |
+| jedno slovo na řádek | [12-slova/main.cpp](12-slova/main.cpp) → `Load` | `while (f >> slovo)` |
+| jeden záznam na několika řádcích | [09-osoby/Seznam.h](09-osoby/Seznam.h) → `Load` | `getline` několikrát za sebou |
+| řádek začíná značkou (`in 5`, `st text`) | [10-prikazy-dedicnost/Seznam.h](10-prikazy-dedicnost/Seznam.h) → `Load` | první slovo `>>`, podle něj zbytek |
+| `5.5:9.9` (dvojice) | [09-osoby/Seznam.h](09-osoby/Seznam.h) | `getline` podle `:`, pak `std::stod` |
 
-Ukázky skutečných vstupů z minulých let: [08-vstupy-z-minulych-let](08-vstupy-z-minulych-let).
+Skutečné vstupy z minulých let jsou v [08-vstupy-z-minulych-let](08-vstupy-z-minulych-let), celá cvičná řešení nad nimi ve složkách 09 až 12.
 
 ---
 
@@ -68,11 +68,21 @@ Ukázky skutečných vstupů z minulých let: [08-vstupy-z-minulych-let](08-vstu
 | kolik je čeho podle textu, abecedně | [denik.h](04-denik/denik.h) | `Get_Pocty_Modulu` (`std::map`) |
 | součet | [Knihovna.h](03-knihovna/Knihovna.h) | `getSoucetStran` |
 | nejdelší / největší prvek | [Knihovna.h](03-knihovna/Knihovna.h) | `getNejdelsi` |
-| průměr, minimum, maximum | [cisla.cpp](08-vstupy-z-minulych-let/cisla.cpp) | `accumulate`, `minmax_element` |
+| průměr, minimum, maximum | [11-cisla/main.cpp](11-cisla/main.cpp) | `accumulate`, `min_element` |
 | počet znaků | [01-vety/main.cpp](01-vety/main.cpp) | `Get_Pocet_Znaku` |
-| víc druhů objektů, společný předek, `virtual` | [prikazy.cpp](08-vstupy-z-minulych-let/prikazy.cpp) | `class Polozka` |
-| řazení, hledání, mazání z `vector` | [TAHAK.md](TAHAK.md) | Ctrl+F `Kontejnery a algoritmy` |
-| hotový program k rozšíření | [TAHAK.md](TAHAK.md) | Ctrl+F `Kostra` |
+| **seřadit** podle čísla / textu | [Knihovna.h](03-knihovna/Knihovna.h) | `Serad_Podle_Stran`, `Serad_Podle_Nazvu` |
+| kolik splňuje podmínku (lambda) | [Knihovna.h](03-knihovna/Knihovna.h) | `Pocet_Aspon` (`count_if`) |
+| najít první, který splňuje podmínku | [Knihovna.h](03-knihovna/Knihovna.h) | `Najdi` (`find_if`) |
+| největší podle něčeho (lambda) | [09-osoby/Seznam.h](09-osoby/Seznam.h) | `getNejstarsi` (`max_element`) |
+| průměr z členů objektů | [09-osoby/Seznam.h](09-osoby/Seznam.h) | `getPrumernyVek` |
+| každé n-té, bez duplicit, počty podle délky | [12-slova/main.cpp](12-slova/main.cpp) | `Kazde`, `Unikatni`, `Pocty_Podle_Delky` |
+| víc druhů objektů, společný předek, `virtual` | [10-prikazy-dedicnost/Polozky.h](10-prikazy-dedicnost/Polozky.h) | `class Polozka` |
+| statistiky přes virtuální metody, `dynamic_cast` | [10-prikazy-dedicnost/Seznam.h](10-prikazy-dedicnost/Seznam.h) | `Get_Veta`, `Get_Soucet_Bodu` |
+| `operator+` pro dva objekty | [10-prikazy-dedicnost/Polozky.h](10-prikazy-dedicnost/Polozky.h) | `Bod operator+` |
+| mazání z `vector` podle podmínky | [13-rozsireni-zakladu/reseni/Sklad.h](13-rozsireni-zakladu/reseni/Sklad.h) | `Odstran_Vyprodane` (`erase_if`) |
+| uložit do souboru | [13-rozsireni-zakladu/reseni/Sklad.h](13-rozsireni-zakladu/reseni/Sklad.h) | `Uloz` |
+| řazení, hledání v taháku | [TAHAK.md](TAHAK.md) | Ctrl+F `Kontejnery a algoritmy` |
+| hotový program k opravě a rozšíření | [13-rozsireni-zakladu](13-rozsireni-zakladu) | `ZADANI.md`, sekce Jak hledat chyby |
 
 ---
 
@@ -99,7 +109,12 @@ Ukázky skutečných vstupů z minulých let: [08-vstupy-z-minulych-let](08-vstu
 | [04-denik](04-denik) | záznamy logu, filtry | jen `.h` + `main.cpp`, nejvíc komentářů |
 | [05-ukolnik](05-ukolnik) | rozcvička bez šablon | jeden soubor |
 | [06-kosik](06-kosik) | nejmenší šablona | jeden soubor |
-| [08-vstupy-z-minulych-let](08-vstupy-z-minulych-let) | načítání 4 formátů | malé samostatné programy |
+| [08-vstupy-z-minulych-let](08-vstupy-z-minulych-let) | skutečné vstupy z minulých let, jen načítání | malé samostatné programy |
+| [09-osoby](09-osoby) | **formát z 24. 2. 2026**: osoba na 6 řádcích | jen `.h` + `main.cpp` |
+| [10-prikazy-dedicnost](10-prikazy-dedicnost) | **formát z 8. 1. 2026**: dědičnost | jen `.h` + `main.cpp` |
+| [11-cisla](11-cisla) | formát z 10. 2. 2023: čísla | jeden soubor |
+| [12-slova](12-slova) | formát z 27. 1. 2023: slova | jeden soubor |
+| [13-rozsireni-zakladu](13-rozsireni-zakladu) | **cizí program s chybami**: opravit a rozšířit | kostra + řešení |
 
 Každá složka má `ZADANI.md` se zadáním a příkazem pro překlad.
 
