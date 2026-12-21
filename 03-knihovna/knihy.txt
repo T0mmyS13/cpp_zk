@@ -1,0 +1,6 @@
+ROMAN;352;Valka s mloky
+DETEKTIVKA;214;Pes baskervillsky
+
+POEZIE;96;Kytice
+ROMAN;288;Babicka
+DETEKTIVKA;310;Vrazda v Orient expresu

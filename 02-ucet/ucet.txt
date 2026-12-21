@@ -1,0 +1,6 @@
+VKLAD;12500;Vyplata
+VYBER;830;Nakup potravin
+
+POPLATEK;49;Vedeni uctu
+VYBER;2375;Nove boty
+VKLAD;600;Prodej knihy

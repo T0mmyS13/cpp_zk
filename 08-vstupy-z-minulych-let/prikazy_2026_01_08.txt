@@ -1,0 +1,18 @@
+in 120
+st Buy it
+pt 4 6
+st Use it
+pt 10 10
+st Break it
+pt 0 0
+st Fix it
+in 99
+in 14
+st Trash it
+in 16
+st Change it
+pt 9 2
+st Mail
+pt 4 5
+st Upgrade it
+in 19

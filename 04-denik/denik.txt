@@ -1,0 +1,6 @@
+INFO;server;Spusteno
+CHYBA;databaze;Spojeni selhalo
+VAROVANI;server;Malo pameti
+
+INFO;databaze;Pripojeno
+CHYBA;server;Disk je plny

@@ -1,0 +1,5 @@
+HOTOVO;Umyt nadobi
+CEKA;Koupit mleko
+
+CEKA;Napsat referat
+HOTOVO;Vynest kos
